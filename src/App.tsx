@@ -19,11 +19,9 @@ function App() {
     };
     fetchDates();
   }, []);
-  console.log('dates', dates);
 
   // Добавление даты
   const addDate = async () => {
-    console.log('add date');
     if (name && date) {
       await addDoc(collection(db, 'dates'), {
         name,
@@ -49,7 +47,6 @@ function App() {
     const birthYear = parseInt(date.split('-')[0]);
     const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
-    console.log('currentYear', currentYear);
     return currentYear - birthYear;
   }
 
